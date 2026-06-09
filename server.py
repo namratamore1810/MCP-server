@@ -13,6 +13,10 @@ from gmail_tool import create_email_draft
 
 app = FastAPI(title="Google MCP Server")
 
+@app.get("/")
+def read_root():
+    return {"message": "Welcome"}
+
 class AppendDocRequest(BaseModel):
     doc_id: str
     content: str
